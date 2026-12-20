@@ -1,0 +1,28 @@
+# Project architecture
+
+- Keep reusable at. motion primitives, including lower-section scene reveals and the closing viewfinder, in a browser-safe AtMotion module using Framer Motion and reduced-motion fallbacks, so movement stays isolated from the other brands.
+- Keep scroll-following logo movement in AtMotion, measuring its original slot after hydration and docking compactly; reduced motion retains a static logo to avoid intrusive movement.
+- Keep the at. single-page portfolio at /at with scoped at- styling and its own central content module, so the existing brands remain untouched.
+- Keep the /at Kahani statement section in AtKahani with a variant prop and scoped at-kahani colour tokens, so its background can be switched without touching other sections.
+- Keep the marketing companion at /at-marketing with its own central copy module and locally inverted at. tokens; connect both sides with the shared recording-dot link so production stays independent.
+- Keep marketing Results in a dedicated browser-safe section module, with figures in the marketing content source and the scroll-scrubbed pull-stat primitive in AtMotion; mobile and reduced motion render a static statement.
+- Keep the marketing product playground in a client-initialized Three.js scene with semantic-token materials and reduced-motion support; illustrative campaign copy stays in the marketing content module to avoid implying confirmed client work.
+- Keep legacy marketing enquiries as brief exports until real contact details exist; the production contact book uses a validated public server function and private contact_requests storage, with team emails held until a recipient and sending setup exist — no simulated sends.
+
+- Serve only the at. production page (/at) and its marketing companion (/at-marketing); / redirects to /at, and the former Propertybase and Yume Resort routes are removed.
+- Keep the /at Section 3 work flip grid in AtWorkGrid, driven by atContent.projects with scoped at-wg styles; the grid is straight (no tilt), tiles cycle every unique still (pool larger than columns so neighbours never repeat), back colour = (row+col)%4 and watch opens the existing project dialog because projects have no video URLs.
+- Keep AtScript and its transliteration state on /at-marketing only; /at renders its fixed Devanagari words directly with Yatra One and Hindi lang tags, with no script switcher or stored script choice.
+- Keep both client-section placements through AtClients delegating to BrandsSection, with media and real client logos only (three columns, no fillers) in at-brands and scoped neon tokens, isolating the Brands treatment.
+- Keep the /at hero and its scroll hand-over into Kahani in AtHeroFlight, which owns the full-bleed placeholder background video, its first-still poster and AtKahani; the pinned layout applies only after the script sets data-flight, so a failed script leaves the plain stacked page, and the landing slot is measured from layout offsets rather than transformed rects.
+- Keep the /at section order as hero, Kahani, Our Work, credits, gallery (AtWorkGrid, id gallery), Brands, FAQ, contact, so the order stays stable; only Kahani mixes Hindi and English, every other section is plain English.
+- Tint Brands logos with the inline SVG flood filter (at-brands-tint) fed by a colour token, so the logo colour is exact rather than an approximated CSS filter chain.
+- Keep /at gallery and Brands stacked in AtViewfinder without scroll pinning or entrance effects; production Brands renders its title and logos immediately, leaving /at-marketing unchanged.
+- Keep the /at awards section in AtRecognition with all award data and poster-relative hotspot percentages in src/data/awards.ts; each poster is always shown whole (never cropped) so hotspots stay on the laurels; phones swap to the portrait poster and its own `tall` boxes through CSS variables in a media query (not script state), with a blurred copy filling the rest of the screen, and the laurels are part of the image, so hover tilt and float effects use masked crops of the same poster.
+- Keep phone dragging of the recording-dot badge inside AtOrb: the inner handle carries the drag offset, the first drag freezes the scroll-following position, and a drag never counts as a tap on the link, so the badge can be moved without leaving the page.
+
+- Keep the production contact book in AtContactBook with scoped at-book tokens and shared validation in at-contact; attachments stay in a private bucket and the write-only server function validates file signatures, with database-enforced request throttling, to protect visitor details.
+- Keep the opening-to-Kahani sequence in plain stacked mode on phones and the scroll flight on desktop, so phone scrolling needs no pinned transition.
+
+- Keep AtRecognition in normal document flow with no scroll-driven entrance or exit; preserve poster-relative hotspots and desktop pointer effects so awards remain interactive without delaying scrolling.
+- Keep the /at Our Work section (id work) in AtOurWork with scoped at-ow styles and all of its project data, filters and wording in src/data/projects.ts; media comes from at-gallery by key, and only the opening tile shares its layoutId. Both at. pages share the fixed-size AtCursor in AtMotion, gated to fine hover pointers, without target-dependent state.
+- Keep the /at FAQ (id faq) in AtFaq with scoped at-faq styles and all content in src/data/faqs.ts; matter-js loads lazily in the browser (phones and reduced motion keep the CSS pile), visitor questions use the write-only sendFaqQuestion, and structured data omits placeholder answers.
