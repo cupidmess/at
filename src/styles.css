@@ -1024,8 +1024,10 @@ button.at-faq-reply:disabled { opacity: .6; }
   .at-site:not(.at-marketing) .at-ow,
   .at-site:not(.at-marketing) .at-wg,
   .at-site:not(.at-marketing) .at-faq { padding-top: 32px; }
-  .at-site:not(.at-marketing) .at-kahani { padding-top: 48px; }
-  .at-site:not(.at-marketing) .at-kahani-title { margin-top: 0; }
+  /* Phones: Kahani hugs the quote (no full-screen height), with even space above and below it. */
+  .at-site:not(.at-marketing) .at-kahani { min-height: 0; padding-top: 56px; padding-bottom: 32px; }
+  .at-site:not(.at-marketing) .at-kahani-title { flex: none; margin-top: 0; }
+  .at-site:not(.at-marketing) .at-kahani-ticker { margin-top: 48px; }
   .at-site:not(.at-marketing) .at-wg-head { padding-bottom: 32px; }
   .at-site:not(.at-marketing) .at-faq-stage { margin-top: 0; }
   .at-site:not(.at-marketing) .at-faq-head { margin-top: 16px; }
